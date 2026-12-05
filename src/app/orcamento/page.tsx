@@ -1,0 +1,21 @@
+import type { Metadata } from "next"
+import { Suspense } from "react"
+
+import { QuoteWizard } from "@/components/quote-wizard"
+
+export const metadata: Metadata = {
+  title: "Fazer orçamento",
+  description: "Peça o orçamento da Estação Gourmet para o seu evento ou faça uma encomenda de bolos, brownies e doces. A resposta vem pelo WhatsApp.",
+}
+
+export default function QuotePage() {
+  return (
+    <div className="mx-auto max-w-2xl px-4 pt-8 pb-24 sm:px-6 sm:pt-14">
+      <p className="mb-2 text-xs font-medium tracking-[0.22em] text-terracotta uppercase">Orçamento</p>
+      <p className="mb-10 text-cocoa-soft">Leva uns dois minutos. A resposta vem pelo WhatsApp, sem compromisso.</p>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-sand" />}>
+        <QuoteWizard />
+      </Suspense>
+    </div>
+  )
+}

@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Paleta da marca: creme, bege e o salmão do logo; texto em marrom. */
+@theme {
+  --color-cream: #fbf6f0;
+  --color-sand: #f3e7da;
+  --color-sand-deep: #e9d6c3;
+  --color-blush: #f6dcd5;
+  --color-salmon: #e8968a;
+  --color-terracotta: #a85a4c;
+  --color-terracotta-dark: #8c4b3f;
+  --color-cocoa: #3d2a24;
+  --color-cocoa-soft: #6e5a52;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-cocoa);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-blush);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+}
