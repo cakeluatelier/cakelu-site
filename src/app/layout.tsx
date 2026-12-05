@@ -11,17 +11,17 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", sty
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-poppins", display: "swap" })
 
 const description =
-  "Estações Gourmet para casamentos, aniversários, 15 anos e eventos corporativos em Brasília, com estrutura própria e convidados servidos à vontade. Bolos, brownies e doces sob encomenda."
+  "Estações Gourmet para casamentos, aniversários, 15 anos e empresas, e bolos, brownies e doces sob encomenda, com retirada ou entrega em Brasília."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "CakeLu · Estações Gourmet e doces em Brasília", template: "%s · CakeLu" },
+  title: { default: "CakeLu · Estações Gourmet e encomendas de doces em Brasília", template: "%s · CakeLu" },
   description,
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "CakeLu",
-    title: "CakeLu · Estações Gourmet e doces em Brasília",
+    title: "CakeLu · Estações Gourmet e encomendas de doces em Brasília",
     description,
     images: [{ url: "/fotos/estacao-jardim-800.webp", width: 800, height: 1120, alt: "Estação Gourmet da CakeLu montada em um casamento ao ar livre" }],
   },

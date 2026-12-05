@@ -4,7 +4,8 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 
 const NAV = [
-  { href: "/#servicos", label: "Serviços" },
+  { href: "/#eventos", label: "Eventos" },
+  { href: "/#encomendas", label: "Encomendas" },
   { href: "/#como-funciona", label: "Como funciona" },
   { href: "/#fotos", label: "Fotos" },
   { href: "/#depoimentos", label: "Depoimentos" },

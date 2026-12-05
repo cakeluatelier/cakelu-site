@@ -67,8 +67,12 @@ function sourceDetailLabel(name: string): string | null {
   return null
 }
 
-function todayLocal() {
+/** Encomendas precisam de pelo menos uma semana. Para antes disso, a cliente fala pelo WhatsApp. */
+const MIN_ORDER_DAYS = 7
+
+function todayLocal(addDays = 0) {
   const d = new Date()
+  d.setDate(d.getDate() + addDays)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 }
 
@@ -135,6 +139,7 @@ export function QuoteWizard() {
     if (has("event_date")) {
       if (!form.event_date) e.event_date = "Informe a data."
       else if (form.event_date < todayLocal()) e.event_date = "Essa data já passou."
+      else if (kind === "encomenda" && form.event_date < todayLocal(MIN_ORDER_DAYS)) e.event_date = "Encomendas precisam de pelo menos 1 semana. Para antes disso, fale com a gente no WhatsApp."
     }
     if (has("guests")) {
       const n = Number(form.guests)
@@ -290,7 +295,7 @@ export function QuoteWizard() {
           />
           <KindCard
             title="Encomenda"
-            text="Bolo, brownies ou doces para retirar ou receber em casa."
+            text="Bolo, brownies ou doces para retirar ou receber em casa, com pelo menos 1 semana de antecedência."
             photo="/fotos/bolo-morango-800.webp"
             onClick={() => {
               setKind("encomenda")
@@ -378,8 +383,8 @@ export function QuoteWizard() {
                 </div>
               </Field>
               <div className="grid gap-6 sm:grid-cols-2">
-                <Field label="Para quando?" htmlFor="event_date" error={errors.event_date}>
-                  <input id="event_date" type="date" min={todayLocal()} value={form.event_date} onChange={(e) => set("event_date", e.target.value)} className={inputClass(errors.event_date)} />
+                <Field label="Para quando?" htmlFor="event_date" error={errors.event_date} hint="Com pelo menos 1 semana de antecedência.">
+                  <input id="event_date" type="date" min={todayLocal(MIN_ORDER_DAYS)} value={form.event_date} onChange={(e) => set("event_date", e.target.value)} className={inputClass(errors.event_date)} />
                 </Field>
                 <Field label="Para quantas pessoas?" htmlFor="guests" error={errors.guests}>
                   <input id="guests" inputMode="numeric" placeholder="Ex.: 20" value={form.guests} onChange={(e) => set("guests", e.target.value.replace(/\D/g, "").slice(0, 5))} className={inputClass(errors.guests)} />
