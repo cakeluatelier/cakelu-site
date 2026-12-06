@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { EspecialSecao } from "@/components/especial"
 import { ArrowIcon, CheckIcon, InstagramIcon } from "@/components/icons"
 import { Photo } from "@/components/photo"
 import { DEPOIMENTOS } from "@/content/depoimentos"
@@ -243,6 +244,9 @@ export default function Home() {
           <p className="mt-5 text-xs text-cocoa-soft">Resposta pelo WhatsApp, sem compromisso.</p>
         </div>
       </section>
+
+      {/* Data comemorativa (Natal, Páscoa...), só aparece quando houver */}
+      <EspecialSecao />
 
       {/* Eventos */}
       <section id="eventos" className="scroll-mt-16 border-t border-sand-deep/70">

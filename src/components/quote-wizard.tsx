@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 
+import { TEMAS, especialAtivo, itemDoPedido } from "@/content/especiais"
 import { SITE, whatsappLink } from "@/lib/site"
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from "./icons"
 
@@ -91,7 +92,10 @@ export function QuoteWizard() {
   const initialKind = params.get("tipo")
   const [kind, setKind] = useState<Kind | null>(initialKind === "evento" || initialKind === "encomenda" ? initialKind : null)
   const [step, setStep] = useState(0)
-  const [form, setForm] = useState<Form>(EMPTY)
+  const especial = especialAtivo()
+  const especialItems = especial ? especial.produtos.map((p) => itemDoPedido(especial, p)) : []
+  const initialProduct = params.get("produto")
+  const [form, setForm] = useState<Form>(() => ({ ...EMPTY, order_items: initialProduct && especialItems.includes(initialProduct) ? [initialProduct] : [] }))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [options, setOptions] = useState<Options | null>(null)
   const [loadError, setLoadError] = useState(false)
@@ -374,6 +378,20 @@ export function QuoteWizard() {
           {current.key === "encomenda" && (
             <>
               <Field label="O que você quer encomendar?" error={errors.order_items} hint="Pode escolher mais de um." as="fieldset">
+                {especial && (
+                  <div className="rounded-2xl border border-sand-deep bg-white/60 p-4">
+                    <p className="mb-3 text-sm font-medium" style={{ color: TEMAS[especial.tema].destaque }}>
+                      Especial de {especial.nome}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {especial.produtos.map((p, i) => (
+                        <Chip key={p.nome} type="checkbox" checked={form.order_items.includes(especialItems[i])} onChange={() => toggle("order_items", especialItems[i])}>
+                          {p.nome}
+                        </Chip>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2">
                   {options.orderItems.map((item) => (
                     <Chip key={item} type="checkbox" checked={form.order_items.includes(item)} onChange={() => toggle("order_items", item)}>

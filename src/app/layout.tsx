@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Fraunces, Poppins } from "next/font/google"
 
+import { ESCONDE_ESPECIAL_VENCIDO, EspecialFaixa } from "@/components/especial"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
@@ -50,10 +51,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-cocoa focus:px-4 focus:py-2 focus:text-cream">
           Pular para o conteúdo
         </a>
+        <EspecialFaixa />
         <Header />
         <main id="conteudo">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <script dangerouslySetInnerHTML={{ __html: ESCONDE_ESPECIAL_VENCIDO }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
