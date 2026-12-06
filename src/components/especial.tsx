@@ -50,7 +50,7 @@ export function EspecialSecao() {
   return (
     <section id="especial" data-fim={e.fim} aria-labelledby="especial-titulo" className="relative scroll-mt-16 overflow-hidden" style={{ backgroundColor: t.fundo }}>
       {ESTRELAS.map((s, i) => (
-        <Estrela key={i} className="pointer-events-none absolute hidden sm:block" style={{ top: s.top, left: s.left, width: s.size, height: s.size, opacity: s.o, color: t.destaque }} />
+        <Estrela key={i} className="pointer-events-none absolute hidden sm:block" style={{ top: s.top, left: s.left, width: s.size, height: s.size, opacity: s.o, color: t.enfeite }} />
       ))}
       <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -58,13 +58,15 @@ export function EspecialSecao() {
             <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium tracking-[0.18em] text-white uppercase" style={{ backgroundColor: t.selo }}>
               <Estrela className="size-3" /> Só nesta época
             </span>
-            <h2 id="especial-titulo" className="mt-5 font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl" style={{ color: t.destaque }}>
+            <h2 id="especial-titulo" className="mt-5 font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl" style={{ color: t.titulo }}>
               <em>{e.titulo}</em>
             </h2>
-            <p className="mt-4 text-cocoa-soft sm:text-lg">{e.chamada}</p>
+            <p className="mt-4 sm:text-lg" style={{ color: t.texto }}>
+              {e.chamada}
+            </p>
           </div>
           {e.pedidosAte && (
-            <div className="rounded-2xl border bg-white/70 px-5 py-4 text-center" style={{ borderColor: t.suave }}>
+            <div className="rounded-2xl border bg-white/85 px-5 py-4 text-center" style={{ borderColor: t.suave }}>
               <p className="text-xs tracking-[0.18em] text-cocoa-soft uppercase">Pedidos até</p>
               <p className="font-serif text-2xl" style={{ color: t.destaque }}>
                 {dataCurta(e.pedidosAte)}
@@ -97,7 +99,7 @@ export function EspecialSecao() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-center text-sm text-cocoa-soft">Para garantir o seu, peça com antecedência.</p>
+        <p className="mt-8 text-center text-sm" style={{ color: t.texto }}>Para garantir o seu, peça com antecedência.</p>
       </div>
     </section>
   )

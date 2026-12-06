@@ -73,8 +73,12 @@ export const dataCurta = (iso: string) => {
   return `${d} de ${meses[m - 1]}`
 }
 
-export const TEMAS: Record<Tema, { fundo: string; destaque: string; suave: string; selo: string }> = {
-  natal: { fundo: "#f7ede4", destaque: "#9b3b36", suave: "#e7d3c4", selo: "#5f7a62" },
-  pascoa: { fundo: "#f5eef6", destaque: "#8a5a83", suave: "#e6d8e8", selo: "#c08a3e" },
-  criancas: { fundo: "#eef4f7", destaque: "#3f6f8a", suave: "#d6e6ee", selo: "#d08a4a" },
+/**
+ * fundo: cor da seção · titulo: cor do título · texto: cor dos textos da seção · enfeite: estrelinhas
+ * destaque: botões, faixa do topo e selos dos cartões · selo: etiqueta "Só nesta época" · suave: borda do quadro de prazo
+ */
+export const TEMAS: Record<Tema, { fundo: string; titulo: string; texto: string; enfeite: string; destaque: string; suave: string; selo: string }> = {
+  natal: { fundo: "#5f7a62", titulo: "#f3e7da", texto: "rgba(251, 246, 240, 0.88)", enfeite: "#f3e7da", destaque: "#9b3b36", suave: "#e7d3c4", selo: "#9b3b36" },
+  pascoa: { fundo: "#f5eef6", titulo: "#8a5a83", texto: "#6e5a52", enfeite: "#8a5a83", destaque: "#8a5a83", suave: "#e6d8e8", selo: "#c08a3e" },
+  criancas: { fundo: "#eef4f7", titulo: "#3f6f8a", texto: "#6e5a52", enfeite: "#3f6f8a", destaque: "#3f6f8a", suave: "#d6e6ee", selo: "#d08a4a" },
 }
