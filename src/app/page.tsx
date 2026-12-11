@@ -82,7 +82,7 @@ const PRODUCTS = [
     name: "Doces",
     photo: "doces-fatia",
     alt: "Fatia de chocolate com chantininho e morangos",
-    text: "Docinhos para a mesa da festa, em sabores como red velvet, chocolate e coco.",
+    text: "Fatias, docinhos e sobremesas para a mesa da festa ou para presentear.",
   },
 ]
 
