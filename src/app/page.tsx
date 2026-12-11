@@ -51,7 +51,7 @@ const STATIONS = [
   {
     name: "Monte Seu Bolo",
     photo: "monte-seu-bolo",
-    alt: "Cubas com morangos, confeitos e coberturas da estação Monte Seu Bolo",
+    alt: "Bolo montado na estação Monte Seu Bolo, com recheio, calda de frutas vermelhas, morango e confeitos",
     text: "Cada convidado monta o seu: massa, recheio, cobertura e toppings. Red velvet, chocolate e baunilha são as massas mais pedidas.",
   },
   {
