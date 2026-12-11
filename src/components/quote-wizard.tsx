@@ -299,7 +299,7 @@ export function QuoteWizard() {
           />
           <KindCard
             title="Encomenda"
-            text="Bolo, brownies ou doces para retirar ou receber em casa, com pelo menos 1 semana de antecedência."
+            text="Bolo, brownies, docinhos ou outra ideia sua, para retirar ou receber, com pelo menos 1 semana de antecedência."
             photo="/fotos/bolo-morango-800.webp"
             onClick={() => {
               setKind("encomenda")
@@ -377,7 +377,7 @@ export function QuoteWizard() {
 
           {current.key === "encomenda" && (
             <>
-              <Field label="O que você quer encomendar?" error={errors.order_items} hint="Pode escolher mais de um." as="fieldset">
+              <Field label="O que você quer encomendar?" error={errors.order_items} hint="Pode escolher mais de um. Se for outra coisa, marque Outro e conte logo abaixo." as="fieldset">
                 {especial && (
                   <div className="rounded-2xl border border-sand-deep bg-white/60 p-4">
                     <p className="mb-3 text-sm font-medium" style={{ color: TEMAS[especial.tema].destaque }}>
@@ -418,7 +418,7 @@ export function QuoteWizard() {
                   </Chip>
                 </div>
               </Field>
-              <Field label="Conte um pouco mais (opcional)" htmlFor="message" error={errors.message} hint="Sabor, tema, cores, ocasião.">
+              <Field label="Conte um pouco mais (opcional)" htmlFor="message" error={errors.message} hint="O que você quer, sabor, tema, cores, ocasião.">
                 <textarea id="message" rows={3} maxLength={1000} value={form.message} onChange={(e) => set("message", e.target.value)} className={inputClass(errors.message)} />
               </Field>
             </>

@@ -20,8 +20,8 @@ const DOORS = [
   {
     id: "encomendas",
     eyebrow: "Sob encomenda",
-    title: "Bolos, brownies e doces",
-    text: "Para o aniversário, para presentear ou para a mesa de casa. Com retirada ou entrega.",
+    title: "Doces para a sua data",
+    text: "Bolos, brownies, docinhos e o que mais a sua data pedir. Com retirada ou entrega.",
     photo: "bolo-morango",
     alt: "Bolo de chocolate com morangos e brownie por cima",
     cta: "Pedir uma encomenda",
@@ -216,7 +216,7 @@ export default function Home() {
               Sabor que faz parte <em className="text-terracotta">da celebração.</em>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-cocoa-soft sm:text-lg">
-              A CakeLu monta Estações Gourmet nos eventos e prepara bolos, brownies e doces sob encomenda. Escolha por onde começar.
+              A CakeLu monta Estações Gourmet nos eventos e prepara bolos, brownies e outros doces sob encomenda. Escolha por onde começar.
             </p>
           </div>
           <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-8">
@@ -273,8 +273,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
           <div className="max-w-2xl">
             <Eyebrow>Sob encomenda</Eyebrow>
-            <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Bolos, brownies e doces</h2>
-            <p className="mt-4 text-cocoa-soft sm:text-lg">Para o aniversário, para presentear, para a mesa da festa ou para a mesa de casa. Você escolhe o que quer e se prefere retirar ou receber.</p>
+            <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Doces para a sua data</h2>
+            <p className="mt-4 text-cocoa-soft sm:text-lg">Para o aniversário, para presentear, para a mesa da festa ou para a mesa de casa. Bolos, brownies e docinhos são os mais pedidos, mas não paramos neles: se você tem outra ideia, conte no pedido e a gente vê com você.</p>
           </div>
           <Facts facts={ORDER_FACTS} />
           <Cards items={PRODUCTS} />

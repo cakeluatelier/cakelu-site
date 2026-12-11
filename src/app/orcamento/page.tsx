@@ -5,7 +5,7 @@ import { QuoteWizard } from "@/components/quote-wizard"
 
 export const metadata: Metadata = {
   title: "Fazer orçamento",
-  description: "Peça o orçamento da Estação Gourmet para o seu evento ou faça uma encomenda de bolos, brownies e doces. A resposta vem pelo WhatsApp.",
+  description: "Peça o orçamento da Estação Gourmet para o seu evento ou faça uma encomenda de bolos, brownies e outros doces. A resposta vem pelo WhatsApp.",
 }
 
 export default function QuotePage() {

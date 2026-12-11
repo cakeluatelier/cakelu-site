@@ -12,7 +12,7 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", sty
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-poppins", display: "swap" })
 
 const description =
-  "Estações Gourmet para casamentos, aniversários, 15 anos e empresas, e bolos, brownies e doces sob encomenda, com retirada ou entrega em Brasília."
+  "Estações Gourmet para casamentos, aniversários, 15 anos e empresas, e bolos, brownies e outros doces sob encomenda, com retirada ou entrega em Brasília."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
