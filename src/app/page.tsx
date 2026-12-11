@@ -14,7 +14,7 @@ const DOORS = [
     text: "Casamentos, aniversários, 15 anos e empresas. A gente monta a estação e serve os convidados à vontade.",
     photo: "estacao-jardim",
     /** a foto é em pé: mostra o balcão com a logo, não o ombrelone */
-    foco: "object-[50%_80%]",
+    foco: "object-[50%_92%]",
     alt: "Estação Gourmet da CakeLu montada em um casamento ao ar livre, com ombrelone e luzes",
     cta: "Orçamento para evento",
     tipo: "evento",
@@ -225,7 +225,7 @@ export default function Home() {
           <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-8">
             {DOORS.map((door, i) => (
               <li key={door.id} className="flex flex-col overflow-hidden rounded-[2rem] bg-sand/60 shadow-xl shadow-cocoa/5">
-                <a href={`#${door.id}`} className="group relative block aspect-[16/11] overflow-hidden bg-sand" aria-label={`Ver ${door.title}`}>
+                <a href={`#${door.id}`} className="group relative block aspect-square overflow-hidden bg-sand" aria-label={`Ver ${door.title}`}>
                   <Photo name={door.photo} alt={door.alt} sizes="(min-width: 768px) 50vw, 100vw" className={`size-full transition-transform duration-500 group-hover:scale-[1.03] ${door.foco}`} priority={i === 0} />
                 </a>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
