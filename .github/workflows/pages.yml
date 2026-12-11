@@ -34,7 +34,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_API_URL: https://cakelu-admin.netlify.app
+          NEXT_PUBLIC_API_URL: https://admin.cakelu.com.br
           NEXT_PUBLIC_SITE_URL: https://cakelu.com.br
       - uses: actions/upload-pages-artifact@v3
         with:
