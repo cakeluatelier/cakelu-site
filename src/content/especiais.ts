@@ -41,7 +41,8 @@ export const ESPECIAIS: Especial[] = [
     titulo: "Natal CakeLu",
     chamada: "Quatro doces que a gente faz só nesta época, para a ceia, para a sobremesa da família e para presentear.",
     inicio: "2026-12-01",
-    fim: "2026-12-25",
+    fim: "2026-12-17",
+    pedidosAte: "2026-12-17",
     produtos: [
       {
         nome: "Pérola Rouge",
