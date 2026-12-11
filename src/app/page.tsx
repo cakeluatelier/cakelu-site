@@ -13,6 +13,8 @@ const DOORS = [
     title: "Estação Gourmet",
     text: "Casamentos, aniversários, 15 anos e empresas. A gente monta a estação e serve os convidados à vontade.",
     photo: "estacao-jardim",
+    /** a foto é em pé: mostra o balcão com a logo, não o ombrelone */
+    foco: "object-[50%_80%]",
     alt: "Estação Gourmet da CakeLu montada em um casamento ao ar livre, com ombrelone e luzes",
     cta: "Orçamento para evento",
     tipo: "evento",
@@ -24,6 +26,7 @@ const DOORS = [
     text: "Bolos, brownies, docinhos e o que mais a sua data pedir. Com retirada ou entrega.",
     photo: "bolo-morango",
     alt: "Bolo de chocolate com morangos e brownie por cima",
+    foco: "",
     cta: "Pedir uma encomenda",
     tipo: "encomenda",
   },
@@ -77,8 +80,8 @@ const PRODUCTS = [
   },
   {
     name: "Doces",
-    photo: "docinhos",
-    alt: "Doces de red velvet, chocolate e coco",
+    photo: "doces-fatia",
+    alt: "Fatia de chocolate com chantininho e morangos",
     text: "Docinhos para a mesa da festa, em sabores como red velvet, chocolate e coco.",
   },
 ]
@@ -223,7 +226,7 @@ export default function Home() {
             {DOORS.map((door, i) => (
               <li key={door.id} className="flex flex-col overflow-hidden rounded-[2rem] bg-sand/60 shadow-xl shadow-cocoa/5">
                 <a href={`#${door.id}`} className="group relative block aspect-[16/11] overflow-hidden bg-sand" aria-label={`Ver ${door.title}`}>
-                  <Photo name={door.photo} alt={door.alt} sizes="(min-width: 768px) 50vw, 100vw" className="size-full transition-transform duration-500 group-hover:scale-[1.03]" priority={i === 0} />
+                  <Photo name={door.photo} alt={door.alt} sizes="(min-width: 768px) 50vw, 100vw" className={`size-full transition-transform duration-500 group-hover:scale-[1.03] ${door.foco}`} priority={i === 0} />
                 </a>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   <Eyebrow>{door.eyebrow}</Eyebrow>
