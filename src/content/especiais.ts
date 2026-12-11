@@ -34,7 +34,42 @@ export type Especial = {
   produtos: ProdutoEspecial[]
 }
 
-export const ESPECIAIS: Especial[] = []
+export const ESPECIAIS: Especial[] = [
+  {
+    nome: "Natal",
+    tema: "natal",
+    titulo: "Natal CakeLu",
+    chamada: "Quatro doces que a gente faz só nesta época, para a ceia, para a sobremesa da família e para presentear.",
+    inicio: "2026-12-01",
+    fim: "2026-12-25",
+    produtos: [
+      {
+        nome: "Pérola Rouge",
+        descricao: "Morangos frescos, creme branco de chocolate, geleia artesanal de frutas vermelhas e panetone ou chocotone.",
+        foto: "natal-perola-rouge",
+        alt: "Pérola Rouge na taça, com camadas de creme, morangos e geleia de frutas vermelhas",
+      },
+      {
+        nome: "Pavê Tropical Supreme",
+        descricao: "Frutas tropicais (morango, uva, abacaxi, manga e maracujá) com creme de chocolate branco e biscoito champanhe.",
+        foto: "natal-pave-tropical",
+        alt: "Pavê Tropical Supreme com frutas picadas, creme branco e maracujá por cima",
+      },
+      {
+        nome: "Pavê de Uva com Ganache Dupla",
+        descricao: "Chocolate branco e chocolate ao leite, biscoito champanhe e uvas frescas.",
+        foto: "natal-pave-uva",
+        alt: "Pavê de Uva com Ganache Dupla, com camadas de creme branco, chocolate e uvas verdes",
+      },
+      {
+        nome: "Torta Tartelete de Chocolate",
+        descricao: "Ganache de café e uvas frescas.",
+        foto: "natal-torta-tartelete",
+        alt: "Torta Tartelete de Chocolate decorada com ganache e uvas verdes",
+      },
+    ],
+  },
+]
 
 /** Só para a versão de teste: mostra como fica, com fotos e nomes de exemplo. Nunca vai para o ar. */
 const EXEMPLO: Especial = {

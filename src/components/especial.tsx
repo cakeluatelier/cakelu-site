@@ -75,7 +75,7 @@ export function EspecialSecao() {
           )}
         </div>
 
-        <ul className={`mt-12 grid gap-6 ${e.produtos.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        <ul className={`mt-12 grid gap-6 ${e.produtos.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : e.produtos.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {e.produtos.map((p) => (
             <li key={p.nome} className="group flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-lg shadow-cocoa/5">
               <div className="relative aspect-[4/5] overflow-hidden bg-sand">
