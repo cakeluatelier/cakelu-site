@@ -3,6 +3,8 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
+import { DEPOIMENTOS } from "@/content/depoimentos"
+
 const NAV = [
   { href: "/#eventos", label: "Eventos" },
   { href: "/#encomendas", label: "Encomendas" },
@@ -10,7 +12,7 @@ const NAV = [
   { href: "/#fotos", label: "Fotos" },
   { href: "/#depoimentos", label: "Depoimentos" },
   { href: "/#duvidas", label: "Dúvidas" },
-]
+].filter((item) => item.href !== "/#depoimentos" || DEPOIMENTOS.length > 0) // a seção só existe quando houver recados
 
 export function Header() {
   const [open, setOpen] = useState(false)

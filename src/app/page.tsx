@@ -2,10 +2,10 @@ import Link from "next/link"
 import { preload } from "react-dom"
 
 import { EspecialSecao } from "@/components/especial"
-import { ArrowIcon, CheckIcon, InstagramIcon } from "@/components/icons"
+import { ArrowIcon, CheckIcon, InstagramIcon, WhatsAppIcon } from "@/components/icons"
 import { Photo } from "@/components/photo"
 import { DEPOIMENTOS } from "@/content/depoimentos"
-import { SITE, instagramLink } from "@/lib/site"
+import { SITE, instagramLink, whatsappLink } from "@/lib/site"
 
 const DOORS = [
   {
@@ -108,16 +108,14 @@ const STEPS_ORDER = [
   { title: "Retire ou receba", text: "Na data marcada, do jeito que você escolheu." },
 ]
 
-/** Meio a meio: eventos e encomendas intercalados. */
+/** Meio a meio: eventos e encomendas intercalados. Sem repetir foto que já aparece em outra seção. */
 const GALLERY = [
   { name: "estacao-ombrelone", alt: "Estação Gourmet com ombrelone em um salão decorado com plantas" },
-  { name: "fatia-morango", alt: "Fatia de bolo de chocolate com chantininho e morango" },
   { name: "brownie-cubas", alt: "Cubas com brownie e coberturas na estação" },
   { name: "torta-morango", alt: "Torta com chantininho e geleia de frutas vermelhas" },
   { name: "balcao", alt: "Balcão iluminado da CakeLu montado em um evento" },
   { name: "bastidores", alt: "Bolo recebendo a cobertura de chantininho na cozinha da CakeLu" },
-  { name: "estacao-noite", alt: "Estação Gourmet montada em um jardim ao entardecer" },
-  { name: "bolo-morango", alt: "Bolo de chocolate com morangos e brownie por cima" },
+  { name: "docinhos", alt: "Massas de chocolate, red velvet e baunilha em uma boleira de vidro" },
 ]
 
 const FAQ = [
@@ -181,12 +179,26 @@ function Facts({ facts }: { facts: { title: string; text: string }[] }) {
             <CheckIcon className="size-3.5" />
           </span>
           <span>
-            <span className="block text-sm font-medium">{fact.title}</span>
-            <span className="block text-sm text-cocoa-soft">{fact.text}</span>
+            <span className="block text-[15px] font-medium sm:text-base">{fact.title}</span>
+            <span className="block text-[15px] text-cocoa-soft sm:text-base">{fact.text}</span>
           </span>
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Encomendas: os mesmos fatos em faixa, para não repetir a fileira de checks dos eventos. */
+function FactStrip({ facts }: { facts: { title: string; text: string }[] }) {
+  return (
+    <dl className="mt-10 grid divide-y divide-sand-deep border-y border-sand-deep sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      {facts.map((fact) => (
+        <div key={fact.title} className="py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+          <dt className="font-serif text-xl text-terracotta-dark">{fact.title}</dt>
+          <dd className="mt-1 text-[15px] leading-relaxed text-cocoa-soft sm:text-base">{fact.text}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
@@ -199,10 +211,32 @@ function Cards({ items }: { items: { name: string; photo: string; alt: string; t
             <Photo name={item.photo} alt={item.alt} sizes="(min-width: 768px) 33vw, 100vw" className="size-full transition-transform duration-500 group-hover:scale-[1.03]" />
           </div>
           <h3 className="mt-5 font-serif text-2xl">{item.name}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-cocoa-soft">{item.text}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-cocoa-soft sm:text-base">{item.text}</p>
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Eventos: uma estação por linha, foto grande alternando de lado. */
+function Stations({ items }: { items: { name: string; photo: string; alt: string; text: string }[] }) {
+  return (
+    <ol className="mt-14 space-y-12 lg:space-y-16">
+      {items.map((item, i) => (
+        <li key={item.name} className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+          <div className={`aspect-[4/3] overflow-hidden rounded-3xl bg-sand ${i % 2 === 1 ? "md:order-2" : ""}`}>
+            <Photo name={item.photo} alt={item.alt} sizes="(min-width: 768px) 50vw, 100vw" className="size-full" />
+          </div>
+          <div className="max-w-md">
+            <span aria-hidden="true" className="font-serif text-5xl leading-none text-salmon">
+              0{i + 1}
+            </span>
+            <h3 className="mt-3 font-serif text-3xl leading-tight">{item.name}</h3>
+            <p className="mt-3 leading-relaxed text-cocoa-soft">{item.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -220,17 +254,23 @@ export default function Home() {
     <>
       {/* Início: duas portas do mesmo tamanho, eventos e encomendas */}
       <section id="inicio" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/ilustra-contorno.png" alt="" aria-hidden="true" className="pointer-events-none absolute -top-16 -right-28 hidden w-[420px] opacity-[0.07] lg:block" />
-        <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-14 lg:pb-24">
-          <div className="relative max-w-3xl">
-            <Eyebrow>Eventos · Encomendas · Brasília</Eyebrow>
-            <h1 className="font-serif text-[2.6rem] leading-[1.05] font-normal tracking-tight text-cocoa sm:text-6xl">
-              Sabor que faz parte <em className="text-terracotta">da celebração.</em>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-cocoa-soft sm:text-lg">
-              A CakeLu monta Estações Gourmet nos eventos e prepara bolos, brownies e outros doces sob encomenda. Escolha por onde começar.
-            </p>
+        <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-14 lg:pb-20">
+          <div className="flex items-end justify-between gap-8">
+            <div className="max-w-3xl">
+              <Eyebrow>Eventos · Encomendas · Brasília</Eyebrow>
+              <h1 className="font-serif text-[2.6rem] leading-[1.05] font-normal tracking-tight text-cocoa sm:text-6xl">
+                Sabor que faz parte <em className="text-terracotta">da celebração.</em>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-cocoa-soft sm:text-lg">
+                A CakeLu monta Estações Gourmet nos eventos e prepara bolos, brownies e outros doces sob encomenda. Escolha por onde começar.
+              </p>
+            </div>
+            {/* A Lu, assinatura da marca */}
+            <div className="relative hidden shrink-0 md:block">
+              <div aria-hidden="true" className="absolute inset-x-2 bottom-0 top-8 rounded-full bg-blush" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ilustra.png" alt="Ilustração da Lu, da CakeLu, de touca de confeiteira" width={512} height={537} className="relative w-44 -rotate-3 lg:w-56" />
+            </div>
           </div>
           <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-8">
             {DOORS.map((door, i) => (
@@ -242,12 +282,9 @@ export default function Home() {
                   <Eyebrow>{door.eyebrow}</Eyebrow>
                   <h2 className="font-serif text-3xl leading-tight tracking-tight sm:text-4xl">{door.title}</h2>
                   <p className="mt-3 flex-1 text-cocoa-soft">{door.text}</p>
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  <div className="mt-6">
                     <CtaLink href={`/orcamento/?tipo=${door.tipo}`}>
                       {door.cta} <ArrowIcon className="size-4" />
-                    </CtaLink>
-                    <CtaLink href={`/#${door.id}`} variant="ghost">
-                      Saber mais
                     </CtaLink>
                   </div>
                 </div>
@@ -263,7 +300,7 @@ export default function Home() {
 
       {/* Eventos */}
       <section id="eventos" className="scroll-mt-16 border-t border-sand-deep/70">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
           <div className="max-w-2xl">
             <Eyebrow>Para eventos</Eyebrow>
             <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Estações Gourmet</h2>
@@ -272,7 +309,7 @@ export default function Home() {
             </p>
           </div>
           <Facts facts={EVENT_FACTS} />
-          <Cards items={STATIONS} />
+          <Stations items={STATIONS} />
           <div className="mt-10">
             <CtaLink href="/orcamento/?tipo=evento">
               Orçamento para o meu evento <ArrowIcon className="size-4" />
@@ -283,19 +320,19 @@ export default function Home() {
 
       {/* Encomendas */}
       <section id="encomendas" className="scroll-mt-16 bg-sand/60">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
           <div className="max-w-2xl">
             <Eyebrow>Sob encomenda</Eyebrow>
             <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Doces para a sua data</h2>
             <p className="mt-4 text-cocoa-soft sm:text-lg">Para o aniversário, para presentear, para a mesa da festa ou para a mesa de casa. Bolos, brownies e docinhos são os mais pedidos, mas não paramos neles: se você tem outra ideia, conte no pedido e a gente vê com você.</p>
           </div>
-          <Facts facts={ORDER_FACTS} />
+          <FactStrip facts={ORDER_FACTS} />
           <Cards items={PRODUCTS} />
 
           <div className="mt-14 grid gap-8 rounded-[2rem] bg-cream p-6 sm:p-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
             <div>
-              <h3 className="font-serif text-3xl leading-tight">Cardápio de bolos</h3>
-              <p className="mt-3 text-sm text-cocoa-soft">Cobertura de chantininho.</p>
+              <h3 className="font-serif text-4xl leading-tight">Cardápio de bolos</h3>
+              <p className="mt-3 text-cocoa-soft">Escolha a massa e o recheio. A cobertura é de chantininho.</p>
               <div className="mt-7">
                 <CtaLink href="/orcamento/?tipo=encomenda">
                   Pedir uma encomenda <ArrowIcon className="size-4" />
@@ -305,8 +342,8 @@ export default function Home() {
             <dl className="divide-y divide-sand-deep border-y border-sand-deep">
               {MENU.map((row) => (
                 <div key={row.title} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
-                  <dt className="font-serif text-lg">{row.title}</dt>
-                  <dd className="text-sm leading-relaxed text-cocoa-soft sm:pt-1">{row.items}</dd>
+                  <dt className="font-serif text-xl">{row.title}</dt>
+                  <dd className="text-[15px] leading-relaxed sm:text-base text-cocoa-soft sm:pt-1">{row.items}</dd>
                 </div>
               ))}
             </dl>
@@ -316,7 +353,7 @@ export default function Home() {
 
       {/* Como funciona */}
       <section id="como-funciona" className="bg-cocoa text-cream">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
           <p className="mb-3 text-xs font-medium tracking-[0.22em] text-salmon uppercase">Como funciona</p>
           <h2 className="max-w-2xl font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Do primeiro oi até o dia da festa</h2>
           <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">
@@ -327,7 +364,7 @@ export default function Home() {
       </section>
 
       {/* Fotos */}
-      <section id="fotos" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+      <section id="fotos" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Eyebrow>Fotos</Eyebrow>
@@ -337,84 +374,80 @@ export default function Home() {
             <InstagramIcon className="size-4" /> Mais no @{SITE.instagram}
           </a>
         </div>
-        <ul className="mt-10 columns-2 gap-3 sm:gap-4 lg:columns-4">
-          {GALLERY.map((photo, i) => (
-            <li key={photo.name} className="mb-3 break-inside-avoid overflow-hidden rounded-2xl bg-sand sm:mb-4">
-              <Photo name={photo.name} alt={photo.alt} sizes="(min-width: 1024px) 25vw, 50vw" className={`w-full ${i % 3 === 1 ? "aspect-[3/4]" : "aspect-[4/5]"}`} />
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          {GALLERY.map((photo) => (
+            <li key={photo.name} className="overflow-hidden rounded-2xl bg-sand">
+              <Photo name={photo.name} alt={photo.alt} sizes="(min-width: 1024px) 33vw, 50vw" className="aspect-[4/5] w-full" />
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Depoimentos */}
-      <section id="depoimentos" className="bg-blush/50">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-          <Eyebrow>Depoimentos</Eyebrow>
-          {DEPOIMENTOS.length > 0 ? (
-            <>
-              <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Quem já provou</h2>
-              <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {DEPOIMENTOS.map((d) => (
-                  <li key={d.nome + d.texto.slice(0, 20)}>
-                    <figure className="flex h-full flex-col rounded-3xl bg-cream p-7 shadow-sm shadow-cocoa/5">
-                      <span aria-hidden="true" className="font-serif text-5xl leading-none text-salmon">
-                        &ldquo;
-                      </span>
-                      <blockquote className="mt-2 flex-1 leading-relaxed text-cocoa">{d.texto}</blockquote>
-                      <figcaption className="mt-5 text-sm">
-                        <span className="font-medium">{d.nome}</span>
-                        {d.detalhe && <span className="block text-cocoa-soft">{d.detalhe}</span>}
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
-              <div>
-                <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Quem já provou</h2>
-                <p className="mt-4 max-w-xl text-cocoa-soft">As festas, as encomendas e os recados de quem já provou estão no nosso Instagram.</p>
-              </div>
-              <a
-                href={instagramLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 justify-self-start rounded-full border border-cocoa/20 bg-cream px-6 py-3 text-sm font-medium hover:border-terracotta hover:text-terracotta"
-              >
-                <InstagramIcon className="size-4" /> Ver no Instagram
-              </a>
-            </div>
-          )}
-        </div>
-      </section>
+      {/* Depoimentos: só aparece quando houver recados reais em src/content/depoimentos.ts */}
+      {DEPOIMENTOS.length > 0 && (
+        <section id="depoimentos" className="bg-blush/50">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+            <Eyebrow>Depoimentos</Eyebrow>
+            <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Quem já provou</h2>
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {DEPOIMENTOS.map((d) => (
+                <li key={d.nome + d.texto.slice(0, 20)}>
+                  <figure className="flex h-full flex-col rounded-3xl bg-cream p-7 shadow-sm shadow-cocoa/5">
+                    <span aria-hidden="true" className="font-serif text-5xl leading-none text-salmon">
+                      &ldquo;
+                    </span>
+                    <blockquote className="mt-2 flex-1 leading-relaxed text-cocoa">{d.texto}</blockquote>
+                    <figcaption className="mt-5 text-sm">
+                      <span className="font-medium">{d.nome}</span>
+                      {d.detalhe && <span className="block text-cocoa-soft">{d.detalhe}</span>}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Dúvidas */}
-      <section id="duvidas" className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:py-28">
-        <div>
-          <Eyebrow>Dúvidas</Eyebrow>
-          <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Perguntas frequentes</h2>
-          <p className="mt-4 text-cocoa-soft">Não achou o que procura? Chama a gente no WhatsApp.</p>
-        </div>
-        <div className="space-y-10">
-          {FAQ.map((group) => (
-            <div key={group.title}>
-              <h3 className="mb-2 font-serif text-2xl text-terracotta">{group.title}</h3>
-              <div className="divide-y divide-sand-deep border-y border-sand-deep">
-                {group.items.map((item) => (
-                  <details key={item.q} className="group py-1">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium [&::-webkit-details-marker]:hidden">
-                      {item.q}
-                      <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sand text-terracotta transition-transform group-open:rotate-45">
-                        +
-                      </span>
-                    </summary>
-                    <p className="pb-5 leading-relaxed text-cocoa-soft">{item.a}</p>
-                  </details>
-                ))}
-              </div>
+      <section id="duvidas" className="border-t border-sand-deep/70">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:py-24">
+          <div className="lg:sticky lg:top-24">
+            <Eyebrow>Dúvidas</Eyebrow>
+            <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Perguntas frequentes</h2>
+            <div className="mt-8 rounded-3xl bg-sand/70 p-6">
+              <p className="font-serif text-xl">Não achou a sua dúvida?</p>
+              <p className="mt-2 text-[15px] text-cocoa-soft sm:text-base">Manda uma mensagem que a gente responde por lá.</p>
+              <a
+                href={whatsappLink("Oi, CakeLu! Vim pelo site e queria tirar uma dúvida.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#157a42] px-5 text-sm font-medium text-white transition-colors hover:bg-[#106336]"
+              >
+                <WhatsAppIcon className="size-4" /> Chamar no WhatsApp
+              </a>
             </div>
-          ))}
+          </div>
+          <div className="space-y-10">
+            {FAQ.map((group) => (
+              <div key={group.title}>
+                <h3 className="mb-2 font-serif text-2xl text-terracotta">{group.title}</h3>
+                <div className="divide-y divide-sand-deep border-y border-sand-deep">
+                  {group.items.map((item) => (
+                    <details key={item.q} className="group py-1">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium [&::-webkit-details-marker]:hidden">
+                        {item.q}
+                        <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sand text-terracotta transition-transform group-open:rotate-45">
+                          +
+                        </span>
+                      </summary>
+                      <p className="pb-5 leading-relaxed text-cocoa-soft">{item.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -426,16 +459,10 @@ export default function Home() {
           <h2 className="relative font-serif text-3xl leading-tight sm:text-4xl">Tem uma data em mente?</h2>
           <p className="relative mx-auto mt-3 max-w-md text-white/85">Seja a festa ou a encomenda, conta pra gente e receba a resposta no WhatsApp.</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/orcamento/?tipo=evento"
-              className="inline-flex items-center gap-2 rounded-full bg-cream px-7 py-3 text-sm font-medium text-terracotta-dark transition-colors hover:bg-white"
-            >
+            <Link href="/orcamento/?tipo=evento" className="inline-flex items-center gap-2 rounded-full bg-cream px-7 py-3 text-sm font-medium text-terracotta-dark transition-colors hover:bg-white">
               Orçamento para evento <ArrowIcon className="size-4" />
             </Link>
-            <Link
-              href="/orcamento/?tipo=encomenda"
-              className="inline-flex items-center gap-2 rounded-full border border-white/60 px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
+            <Link href="/orcamento/?tipo=encomenda" className="inline-flex items-center gap-2 rounded-full border border-white/60 px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10">
               Pedir uma encomenda <ArrowIcon className="size-4" />
             </Link>
           </div>
@@ -455,7 +482,7 @@ function Steps({ title, steps, href, cta }: { title: string; steps: { title: str
             <span className="flex size-10 items-center justify-center rounded-full border border-cream/25 font-serif text-lg">{i + 1}</span>
             <span>
               <span className="block font-medium">{step.title}</span>
-              <span className="mt-1 block text-sm leading-relaxed text-cream/70">{step.text}</span>
+              <span className="mt-1 block text-[15px] leading-relaxed text-cream/75 sm:text-base">{step.text}</span>
             </span>
           </li>
         ))}
