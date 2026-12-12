@@ -13,35 +13,35 @@ export function Footer() {
           <p className="max-w-xs text-sm text-cocoa-soft">Estações Gourmet para eventos e doces sob encomenda em {SITE.city}.</p>
         </div>
         <div>
-          <h2 className="mb-3 text-xs font-medium tracking-[0.18em] text-cocoa-soft uppercase">Fale com a gente</h2>
-          <ul className="space-y-2 text-sm">
+          <h2 className="mb-1 text-xs font-medium tracking-[0.18em] text-cocoa-soft uppercase">Fale com a gente</h2>
+          <ul className="text-sm">
             <li>
-              <a href={whatsappLink("Oi, CakeLu! Vim pelo site.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-terracotta">
+              <a href={whatsappLink("Oi, CakeLu! Vim pelo site.")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-terracotta">
                 <WhatsAppIcon className="size-4" /> {SITE.whatsappLabel}
               </a>
             </li>
             <li>
-              <a href={instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-terracotta">
+              <a href={instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-terracotta">
                 <InstagramIcon className="size-4" /> @{SITE.instagram}
               </a>
             </li>
           </ul>
         </div>
         <div>
-          <h2 className="mb-3 text-xs font-medium tracking-[0.18em] text-cocoa-soft uppercase">Site</h2>
-          <ul className="space-y-2 text-sm">
+          <h2 className="mb-1 text-xs font-medium tracking-[0.18em] text-cocoa-soft uppercase">Site</h2>
+          <ul className="text-sm">
             <li>
-              <Link href="/orcamento/" className="hover:text-terracotta">
+              <Link href="/orcamento/" className="inline-flex min-h-11 items-center hover:text-terracotta">
                 Fazer orçamento
               </Link>
             </li>
             <li>
-              <Link href="/#duvidas" className="hover:text-terracotta">
+              <Link href="/#duvidas" className="inline-flex min-h-11 items-center hover:text-terracotta">
                 Dúvidas frequentes
               </Link>
             </li>
             <li>
-              <Link href="/privacidade/" className="hover:text-terracotta">
+              <Link href="/privacidade/" className="inline-flex min-h-11 items-center hover:text-terracotta">
                 Privacidade
               </Link>
             </li>

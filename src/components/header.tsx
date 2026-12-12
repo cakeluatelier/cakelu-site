@@ -26,14 +26,14 @@ export function Header() {
   return (
     <header className={`sticky top-0 z-40 transition-colors ${scrolled || open ? "border-b border-sand-deep/70 bg-cream/95 backdrop-blur" : "bg-cream/0"}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" aria-label="CakeLu, página inicial" className="shrink-0">
+        <Link href="/" aria-label="CakeLu, página inicial" className="flex min-h-11 shrink-0 items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.png" alt="CakeLu" width={117} height={40} className="h-8 w-auto sm:h-9" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-7 text-sm text-cocoa-soft lg:flex">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="transition-colors hover:text-terracotta">
+            <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-terracotta">
               {item.label}
             </a>
           ))}
@@ -43,13 +43,13 @@ export function Header() {
           <Link
             href="/orcamento/"
             onClick={() => setOpen(false)}
-            className="rounded-full bg-terracotta px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-terracotta-dark sm:px-5"
+            className="inline-flex min-h-11 items-center rounded-full bg-terracotta px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-terracotta-dark sm:px-5"
           >
             Fazer orçamento
           </Link>
           <button
             type="button"
-            className="flex size-10 items-center justify-center rounded-full text-cocoa hover:bg-sand lg:hidden"
+            className="flex size-11 items-center justify-center rounded-full text-cocoa hover:bg-sand lg:hidden"
             aria-expanded={open}
             aria-controls="menu-celular"
             aria-label={open ? "Fechar menu" : "Abrir menu"}

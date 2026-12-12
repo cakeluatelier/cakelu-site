@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { preload } from "react-dom"
 
 import { EspecialSecao } from "@/components/especial"
 import { ArrowIcon, CheckIcon, InstagramIcon } from "@/components/icons"
@@ -153,7 +154,7 @@ const FAQ = [
 ]
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="mb-3 text-xs font-medium tracking-[0.22em] text-terracotta uppercase">{children}</p>
+  return <p className="mb-3 text-xs font-medium tracking-[0.22em] text-terracotta-dark uppercase">{children}</p>
 }
 
 function CtaLink({ href, children, variant = "solid" }: { href: string; children: React.ReactNode; variant?: "solid" | "ghost" }) {
@@ -206,6 +207,15 @@ function Cards({ items }: { items: { name: string; photo: string; alt: string; t
 }
 
 export default function Home() {
+  // A primeira foto é o maior elemento da tela: o navegador começa a baixá-la junto com a página.
+  const primeira = DOORS[0].photo
+  preload(`/fotos/${primeira}-800.webp`, {
+    as: "image",
+    imageSrcSet: `/fotos/${primeira}-800.webp 800w, /fotos/${primeira}.webp 1600w`,
+    imageSizes: "(min-width: 768px) 50vw, 100vw",
+    fetchPriority: "high",
+  })
+
   return (
     <>
       {/* Início: duas portas do mesmo tamanho, eventos e encomendas */}
@@ -323,7 +333,7 @@ export default function Home() {
             <Eyebrow>Fotos</Eyebrow>
             <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Por aí com a CakeLu</h2>
           </div>
-          <a href={instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-cocoa-soft hover:text-terracotta">
+          <a href={instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-cocoa-soft hover:text-terracotta">
             <InstagramIcon className="size-4" /> Mais no @{SITE.instagram}
           </a>
         </div>

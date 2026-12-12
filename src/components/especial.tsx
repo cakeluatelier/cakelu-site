@@ -28,7 +28,7 @@ export function EspecialFaixa() {
   const t = TEMAS[e.tema]
   return (
     <div data-fim={e.fim} style={{ backgroundColor: t.destaque }} className="text-white">
-      <Link href="/#especial" className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-2 text-center text-xs sm:text-sm">
+      <Link href="/#especial" className="mx-auto flex min-h-11 max-w-6xl items-center justify-center gap-2 px-4 py-2 text-center text-xs sm:text-sm">
         <Estrela className="size-3 shrink-0 opacity-80" />
         <span>
           <strong className="font-medium">{e.titulo}:</strong> {e.produtos.length === 1 ? "um doce feito" : `${e.produtos.length} doces feitos`} só nesta época

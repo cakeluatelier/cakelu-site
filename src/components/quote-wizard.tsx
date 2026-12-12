@@ -248,7 +248,7 @@ export function QuoteWizard() {
             href={whatsappLink(`Oi, CakeLu! Sou ${form.full_name.trim()} e acabei de fazer um pedido pelo site: ${summary}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1f9d55] px-6 py-3 text-sm font-medium text-white hover:bg-[#188247]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#157a42] px-6 py-3 text-sm font-medium text-white hover:bg-[#106336]"
           >
             <WhatsAppIcon className="size-4" /> Adiantar pelo WhatsApp
           </a>
@@ -273,7 +273,7 @@ export function QuoteWizard() {
             href={whatsappLink("Oi, CakeLu! Queria um orçamento.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1f9d55] px-6 py-3 text-sm font-medium text-white"
+            className="inline-flex items-center gap-2 rounded-full bg-[#157a42] px-6 py-3 text-sm font-medium text-white"
           >
             <WhatsAppIcon className="size-4" /> Pedir pelo WhatsApp
           </a>

@@ -9,7 +9,7 @@ import { SITE, instagramLink } from "@/lib/site"
 import "./globals.css"
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["normal", "italic"], display: "swap" })
-const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-poppins", display: "swap" })
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-poppins", display: "swap" })
 
 const description =
   "Estações Gourmet para casamentos, aniversários, 15 anos e empresas, e bolos, brownies e outros doces sob encomenda, com retirada ou entrega em Brasília."

@@ -10,9 +10,11 @@ export const metadata: Metadata = {
 
 export default function QuotePage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-8 pb-24 sm:px-6 sm:pt-14">
-      <p className="mb-2 text-xs font-medium tracking-[0.22em] text-terracotta uppercase">Orçamento</p>
-      <p className="mb-10 text-cocoa-soft">Leva uns dois minutos. A resposta vem pelo WhatsApp, sem compromisso.</p>
+    // Altura mínima de uma tela: o formulário só aparece depois de carregar e o rodapé não pula.
+    <div className="mx-auto min-h-svh max-w-2xl px-4 pt-8 pb-24 sm:px-6 sm:pt-14">
+      <p className="mb-2 text-xs font-medium tracking-[0.22em] text-terracotta-dark uppercase">Orçamento</p>
+      <h1 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Peça seu orçamento</h1>
+      <p className="mt-3 mb-10 text-cocoa-soft">Leva uns dois minutos. A resposta vem pelo WhatsApp, sem compromisso.</p>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-sand" />}>
         <QuoteWizard />
       </Suspense>
