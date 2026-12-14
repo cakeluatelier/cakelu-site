@@ -50,7 +50,7 @@ const STEPS: Record<Kind, { key: string; title: string; fields: (keyof Form)[] }
     { key: "contato", title: "Seu contato", fields: ["full_name", "whatsapp", "source_id", "source_detail", "message", "consent"] },
   ],
   encomenda: [
-    { key: "encomenda", title: "Sua encomenda", fields: ["order_items", "event_date", "guests", "delivery_type", "message"] },
+    { key: "encomenda", title: "Sua encomenda", fields: ["order_items", "event_date", "delivery_type", "message"] },
     { key: "contato", title: "Seu contato", fields: ["full_name", "whatsapp", "source_id", "source_detail", "consent"] },
   ],
 }
@@ -189,7 +189,8 @@ export function QuoteWizard() {
       source_id: form.source_id,
       source_detail: detailLabel ? form.source_detail.trim() : "",
       event_date: form.event_date,
-      guests: Number(form.guests),
+      // Encomenda não pergunta quantidade de pessoas: pode ser um doce avulso ou um pedido mensal
+      guests: kind === "evento" ? Number(form.guests) : null,
       message: form.message.trim(),
       consent: form.consent,
       website: honeypot.current?.value ?? "",
@@ -226,7 +227,7 @@ export function QuoteWizard() {
       const stations = options.stations.filter((s) => form.station_ids.includes(s.id)).map((s) => s.name)
       return `${type} em ${formatDate(form.event_date)}, ${form.guests} convidados, ${stations.length ? stations.join(" + ") : "estações a definir"}`
     }
-    return `Encomenda de ${form.order_items.join(", ").toLowerCase()} para ${formatDate(form.event_date)}, ${form.guests} pessoas, ${form.delivery_type === "entrega" ? "entrega" : "retirada"}`
+    return `Encomenda de ${form.order_items.join(", ").toLowerCase()} para ${formatDate(form.event_date)}, ${form.delivery_type === "entrega" ? "entrega" : "retirada"}`
   }, [kind, options, form])
 
   // ------------------------------------------------------------------ telas
@@ -404,9 +405,6 @@ export function QuoteWizard() {
                 <Field label="Para quando?" htmlFor="event_date" error={errors.event_date} hint="Com pelo menos 1 semana de antecedência.">
                   <input id="event_date" type="date" min={todayLocal(MIN_ORDER_DAYS)} value={form.event_date} onChange={(e) => set("event_date", e.target.value)} className={inputClass(errors.event_date)} />
                 </Field>
-                <Field label="Para quantas pessoas?" htmlFor="guests" error={errors.guests}>
-                  <input id="guests" inputMode="numeric" placeholder="Ex.: 20" value={form.guests} onChange={(e) => set("guests", e.target.value.replace(/\D/g, "").slice(0, 5))} className={inputClass(errors.guests)} />
-                </Field>
               </div>
               <Field label="Retirada ou entrega?" error={errors.delivery_type} as="fieldset">
                 <div className="flex flex-wrap gap-2">
@@ -418,7 +416,7 @@ export function QuoteWizard() {
                   </Chip>
                 </div>
               </Field>
-              <Field label="Conte um pouco mais (opcional)" htmlFor="message" error={errors.message} hint="O que você quer, sabor, tema, cores, ocasião.">
+              <Field label="Conte um pouco mais (opcional)" htmlFor="message" error={errors.message} hint="Quantidade, sabor, tema, cores ou se é um pedido todo mês.">
                 <textarea id="message" rows={3} maxLength={1000} value={form.message} onChange={(e) => set("message", e.target.value)} className={inputClass(errors.message)} />
               </Field>
             </>
