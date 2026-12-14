@@ -23,8 +23,8 @@ const DOORS = [
   {
     id: "encomendas",
     eyebrow: "Sob encomenda",
-    title: "Doces para a sua data",
-    text: "Bolos, brownies, docinhos e o que mais a sua data pedir. Com retirada ou entrega.",
+    title: "Encomendas",
+    text: "CakeLu em qualquer momento do seu dia.",
     photo: "bolo-morango",
     alt: "Bolo de chocolate com morangos e brownie por cima",
     foco: "",
@@ -286,8 +286,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
           <div className="max-w-2xl">
             <Eyebrow>Sob encomenda</Eyebrow>
-            <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Doces para a sua data</h2>
-            <p className="mt-4 text-cocoa-soft sm:text-lg">Para o aniversário, para presentear, para a mesa da festa ou para a mesa de casa. Bolos, brownies e docinhos são os mais pedidos, mas não paramos neles: se você tem outra ideia, conte no pedido e a gente vê com você.</p>
+            <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Encomendas</h2>
+            <p className="mt-4 text-cocoa-soft sm:text-lg">CakeLu em qualquer momento do seu dia. Bolos, brownies e docinhos são os mais pedidos, mas não paramos neles: se você tem outra ideia, conte no pedido e a gente vê com você.</p>
           </div>
           <Facts facts={ORDER_FACTS} />
           <Cards items={PRODUCTS} />
